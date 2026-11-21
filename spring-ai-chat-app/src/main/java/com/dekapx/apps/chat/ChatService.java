@@ -1,5 +1,8 @@
 package com.dekapx.apps.chat;
 
+import com.dekapx.apps.model.ChatMessage;
+import com.dekapx.apps.model.ChatRequest;
+import com.dekapx.apps.model.ChatResponse;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;

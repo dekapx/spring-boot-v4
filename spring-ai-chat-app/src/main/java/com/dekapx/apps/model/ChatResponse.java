@@ -1,4 +1,4 @@
-package com.dekapx.apps.chat;
+package com.dekapx.apps.model;
 
 public record ChatResponse(String reply) {
 }

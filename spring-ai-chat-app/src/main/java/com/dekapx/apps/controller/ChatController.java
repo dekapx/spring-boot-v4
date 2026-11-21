@@ -1,5 +1,8 @@
-package com.dekapx.apps.chat;
+package com.dekapx.apps.controller;
 
+import com.dekapx.apps.model.ChatRequest;
+import com.dekapx.apps.model.ChatResponse;
+import com.dekapx.apps.chat.ChatService;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;

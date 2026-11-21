@@ -1,4 +1,4 @@
-package com.dekapx.apps.chat;
+package com.dekapx.apps.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
