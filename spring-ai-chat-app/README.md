@@ -8,7 +8,7 @@ A Spring Boot REST chat application with a React browser UI and a local Ollama m
 - Spring Boot 3.5.16
 - Spring AI 1.1.8
 - Maven
-- Ollama: `qwen3-coder:30b`
+- Ollama: `qwen3.8:27b`
 - React 18 (loaded from public CDNs; no Node.js build is required)
 
 ## Prerequisites
@@ -16,12 +16,12 @@ A Spring Boot REST chat application with a React browser UI and a local Ollama m
 1. JDK 21
 2. Maven 3.6.3+
 3. Ollama installed and running
-4. Sufficient RAM/VRAM for `qwen3-coder:30b` (a 30B model is resource-intensive)
+4. Sufficient RAM/VRAM for `qwen3.8:27b` (a 27B model is resource-intensive)
 
 ## 1. Download and start the model
 
 ```bash
-ollama pull qwen3-coder:30b
+ollama pull qwen3.8:27b
 ollama serve
 ```
 
@@ -90,10 +90,10 @@ curl -X POST http://localhost:8080/api/chat \
 
 ```bash
 OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=qwen3-coder:30b
+OLLAMA_MODEL=qwen3.8:27b
 ```
 
-The application defaults to `http://localhost:11434` and `qwen3-coder:30b`.
+The application defaults to `http://localhost:11434` and `qwen3.8:27b`.
 
 ## Notes
 

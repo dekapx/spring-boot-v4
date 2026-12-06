@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: contact-service-reactive
+
+  r2dbc:
+    url: ${DB_R2DBC_URL:r2dbc:postgresql://localhost:5432/testdb}
+    username: ${DB_USER:testuser}
+    password: ${DB_PASSWORD:passw0rd}
+    pool:
+      initial-size: 20
+      max-size: 50            # tune against Postgres max_connections
+      max-idle-time: 30m
+      max-acquire-time: 5s
+      validation-query: SELECT 1
+
+server:
+  port: 8080
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    root: INFO

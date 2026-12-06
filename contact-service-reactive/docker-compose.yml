@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: contact-postgres
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: dekapx
+      POSTGRES_PASSWORD: passw0rd
+    ports:
+      - "5432:5432"
+    command: ["postgres", "-c", "max_connections=200"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
