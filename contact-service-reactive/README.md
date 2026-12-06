@@ -22,8 +22,8 @@ curl -X POST localhost:8080/api/v1/contacts -H 'Content-Type: application/json' 
   -d '{"firstName":"Jane","lastName":"Doe","email":"jane@example.com","phoneNumber":"+353 1 234 5678"}'
 ```
 
-```html
-http://localhost:8080/swagger-ui/index.html
+```css
+http://localhost:8081/swagger-ui/index.html
 ```
 
 ```json

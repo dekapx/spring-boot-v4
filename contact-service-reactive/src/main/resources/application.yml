@@ -1,10 +1,10 @@
 spring:
   application:
-    name: contact-service-reactive
+    name: contact-service
 
   r2dbc:
     url: ${DB_R2DBC_URL:r2dbc:postgresql://localhost:5432/testdb}
-    username: ${DB_USER:testuser}
+    username: ${DB_USER:dekapx}
     password: ${DB_PASSWORD:passw0rd}
     pool:
       initial-size: 20
@@ -12,9 +12,8 @@ spring:
       max-idle-time: 30m
       max-acquire-time: 5s
       validation-query: SELECT 1
-
 server:
-  port: 8080
+  port: ${SERVER_PORT:8081}
   shutdown: graceful
 
 management:
