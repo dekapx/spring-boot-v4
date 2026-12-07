@@ -1,6 +1,8 @@
 spring:
   application:
     name: contact-service
+  webflux:
+    base-path: /contact-service
 
   r2dbc:
     url: ${DB_R2DBC_URL:r2dbc:postgresql://localhost:5432/testdb}
