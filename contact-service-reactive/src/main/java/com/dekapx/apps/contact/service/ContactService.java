@@ -22,18 +22,8 @@ public class ContactService {
     private final ContactMapper mapper;
 
     public Mono<ContactResponse> create(ContactRequest request) {
-        Contact contact = getContact(request);
+        Contact contact = mapper.toEntity(request);
         return repository.save(contact).map(mapper::toResponse);
-    }
-
-    private static Contact getContact(ContactRequest request) {
-        Contact contact = Contact.builder()
-                .firstName(request.firstName())
-                .lastName(request.lastName())
-                .email(request.email())
-                .phoneNumber(request.phoneNumber())
-                .build();
-        return contact;
     }
 
     public Mono<ContactResponse> findById(Long id) {
