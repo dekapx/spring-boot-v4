@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: contact-postgres
+    environment:
+      POSTGRES_DB: contactdb
+      POSTGRES_USER: contact
+      POSTGRES_PASSWORD: contact
+    ports:
+      - "5432:5432"
+    command:
+      - postgres
+      - -c
+      - max_connections=300
+      - -c
+      - shared_buffers=1GB
+      - -c
+      - synchronous_commit=off    # optional: higher write throughput, small durability window
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

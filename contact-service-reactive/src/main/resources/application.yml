@@ -6,8 +6,8 @@ spring:
 
   r2dbc:
     url: ${DB_R2DBC_URL:r2dbc:postgresql://localhost:5432/testdb}
-    username: ${DB_USER:dekapx}
-    password: ${DB_PASSWORD:passw0rd}
+    username: ${DB_USER:testuser}
+    password: ${DB_PASSWORD:testpassword}
     pool:
       initial-size: 20
       max-size: 50            # tune against Postgres max_connections
