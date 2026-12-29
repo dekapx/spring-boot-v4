@@ -33,4 +33,14 @@ public class BookServiceImpl implements BookService {
                 .map(this.bookMapper::toBookResponse)
                 .orElseThrow(() -> new BookNotFoundException(id));
     }
+
+    @Override
+    @Cacheable(cacheNames = BOOKS, key = "#isbn", sync = true)
+    public BookResponse findByISBN(String isbn) {
+        log.info("Perform look for book by ISBN: [{}]", isbn);
+        Optional<Book> bookOptional = this.bookRepository.findByIsbn(isbn);
+        return bookOptional
+                .map(this.bookMapper::toBookResponse)
+                .orElseThrow(() -> new BookNotFoundException(isbn));
+    }
 }

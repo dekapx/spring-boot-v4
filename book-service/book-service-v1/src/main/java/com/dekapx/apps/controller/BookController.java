@@ -28,4 +28,13 @@ public class BookController {
         BookResponse bookResponse = this.bookService.findById(id);
         return ResponseEntity.ok(bookResponse);
     }
+
+    @Operation(summary = "Find book by ISBN")
+    @GetMapping("/isbn/{isbn}")
+    public ResponseEntity<BookResponse> findByISBN(
+            @Parameter(description = "Book ISBN", example = "978-0-123456-78-9")
+            @PathVariable String isbn) {
+        BookResponse bookResponse = this.bookService.findByISBN(isbn);
+        return ResponseEntity.ok(bookResponse);
+    }
 }
