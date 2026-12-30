@@ -10,9 +10,10 @@ import java.time.LocalDate;
 @Builder
 @AllArgsConstructor
 public class BookResponse {
+    private Long id;
     private String title;
     private String author;
     private String isbn;
     private LocalDate publishedDate;
-    private int availableCopies = 1;
+    private int availableCopies;
 }

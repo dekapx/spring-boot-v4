@@ -51,14 +51,14 @@ public class ContactController {
     @ApiResponse(responseCode = "404", description = "Contact not found",
             content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}")
-    public ContactResponse get(@Parameter(description = "Contact id", example = "101") @PathVariable Long id) {
+    public ContactResponse findById(@Parameter(description = "Contact id", example = "101") @PathVariable Long id) {
         return service.findById(id);
     }
 
     @Operation(summary = "List contacts (paged)")
     @ApiResponse(responseCode = "200", description = "Page of contacts")
     @GetMapping
-    public List<ContactResponse> list(
+    public List<ContactResponse> findAll(
             @Parameter(description = "Zero-based page index") @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "Page size (1-500)") @RequestParam(defaultValue = "50") int size) {
         return service.findAll(Math.max(page, 0), Math.min(Math.max(size, 1), 500));
