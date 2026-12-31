@@ -1,6 +1,5 @@
 package com.dekapx.apps.exception;
 
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.validation.FieldError;
@@ -15,20 +14,19 @@ import java.util.stream.Collectors;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(BookNotFoundException.class)
-    public ProblemDetail handleNotFound(BookNotFoundException ex) {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        problemDetail.setTitle("Book not found");
-        problemDetail.setType(URI.create("urn:problem:book-not-found"));
+        problemDetail.setTitle("Resource Not Found");
+        problemDetail.setType(URI.create("urn:problem:resource-not-found"));
         return problemDetail;
     }
 
-    @ExceptionHandler(DataIntegrityViolationException.class)
-    public ProblemDetail handleConflict(DataIntegrityViolationException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "A book with this email already exists");
-        problemDetail.setTitle("Duplicate Book");
-        problemDetail.setType(URI.create("urn:problem:duplicate-book"));
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ProblemDetail handleConflict(DuplicateResourceException ex) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problemDetail.setTitle("Duplicate Resource");
+        problemDetail.setType(URI.create("urn:problem:duplicate-resource"));
         return problemDetail;
     }
 
@@ -39,7 +37,7 @@ public class GlobalExceptionHandler {
                         fe -> String.valueOf(fe.getDefaultMessage()),
                         (a, b) -> a));
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
-        problemDetail.setTitle("Invalid request");
+        problemDetail.setTitle("Invalid Request");
         problemDetail.setProperty("errors", errors);
         return problemDetail;
     }
