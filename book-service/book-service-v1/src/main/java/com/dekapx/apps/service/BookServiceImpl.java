@@ -13,15 +13,14 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Instant;
 import java.util.Optional;
 
 import static com.dekapx.apps.config.CacheNames.BOOKS;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 @Transactional
+@RequiredArgsConstructor
 public class BookServiceImpl implements BookService {
 
     private final BookRepository bookRepository;
@@ -50,21 +49,17 @@ public class BookServiceImpl implements BookService {
     @Override
     public BookResponse create(BookRequest bookRequest) {
         checkIfBookExists(bookRequest.getIsbn());
-        Book book = this.buildBook(bookRequest);
+        Book book = this.bookMapper.toBook(bookRequest);
         Book savedBook = this.bookRepository.save(book);
         log.info("Book created with id: [{}]", savedBook.getId());
         return this.bookMapper.toBookResponse(savedBook);
     }
 
     private void checkIfBookExists(String isbn) {
-        this.bookRepository.findByIsbn(isbn).orElseThrow(
-                () -> new DuplicateResourceException("Book with ISBN " + isbn + " already exists"));
-    }
-
-    private Book buildBook(BookRequest bookRequest) {
-        Book book = this.bookMapper.toBook(bookRequest);
-        book.setCreatedAt(Instant.now());
-        book.setUpdatedAt(Instant.now());
-        return book;
+        this.bookRepository.findByIsbn(isbn)
+                .ifPresent(book -> {
+                    log.info("Book already exists with ISBN: [{}]", book.getIsbn());
+                    throw new DuplicateResourceException("Book with ISBN " + isbn + " already exists");
+                });
     }
 }
