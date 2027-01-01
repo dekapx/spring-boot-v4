@@ -14,6 +14,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 public class BookRepositoryTest {
+    private static final String TITLE = "Modern Java in Action";
+    private static final String AUTHOR = "Raoul-Gabriel Urma";
+    private static final String ISBN = "9781617293566";
+
     @Autowired
     private BookRepository bookRepository;
 
@@ -37,9 +41,9 @@ public class BookRepositoryTest {
                 .isNotNull()
                 .satisfies(b -> {
                     assertThat(b.getId()).isEqualTo(1L);
-                    assertThat(b.getTitle()).isEqualTo("Modern Java in Action");
-                    assertThat(b.getAuthor()).isEqualTo("Raoul-Gabriel Urma");
-                    assertThat(b.getIsbn()).isEqualTo("9781617293566");
+                    assertThat(b.getTitle()).isEqualTo(TITLE);
+                    assertThat(b.getAuthor()).isEqualTo(AUTHOR);
+                    assertThat(b.getIsbn()).isEqualTo(ISBN);
                     assertThat(b.getPublishedDate()).isEqualTo(LocalDate.of(2018, 11, 15));
                     assertThat(b.getAvailableCopies()).isEqualTo(5);
                 });
@@ -47,9 +51,9 @@ public class BookRepositoryTest {
 
     private Book createBook() {
         return Book.builder()
-                .title("Modern Java in Action")
-                .author("Raoul-Gabriel Urma")
-                .isbn("9781617293566")
+                .title(TITLE)
+                .author(AUTHOR)
+                .isbn(ISBN)
                 .publishedDate(LocalDate.of(2018, 11, 15))
                 .availableCopies(5)
                 .createdAt(Instant.now())
