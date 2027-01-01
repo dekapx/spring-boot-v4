@@ -16,17 +16,19 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        problemDetail.setTitle("Resource Not Found");
-        problemDetail.setType(URI.create("urn:problem:resource-not-found"));
+        ProblemDetail problemDetail = createProblemDetail(
+                HttpStatus.NOT_FOUND,
+                "Resource Not Found", ex.getMessage(),
+                URI.create("urn:problem:resource-not-found"));
         return problemDetail;
     }
 
     @ExceptionHandler(DuplicateResourceException.class)
     public ProblemDetail handleConflict(DuplicateResourceException ex) {
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
-        problemDetail.setTitle("Duplicate Resource");
-        problemDetail.setType(URI.create("urn:problem:duplicate-resource"));
+        ProblemDetail problemDetail = createProblemDetail(
+                HttpStatus.CONFLICT,
+                "Duplicate Resource", ex.getMessage(),
+                URI.create("urn:problem:duplicate-resource"));
         return problemDetail;
     }
 
@@ -36,9 +38,18 @@ public class GlobalExceptionHandler {
                 .collect(Collectors.toMap(FieldError::getField,
                         fe -> String.valueOf(fe.getDefaultMessage()),
                         (a, b) -> a));
-        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
-        problemDetail.setTitle("Invalid Request");
+        ProblemDetail problemDetail = createProblemDetail(
+                HttpStatus.BAD_REQUEST, "Invalid Request",
+                "Validation failed",
+                URI.create("urn:problem:validation-error"));
         problemDetail.setProperty("errors", errors);
+        return problemDetail;
+    }
+
+    private ProblemDetail createProblemDetail(HttpStatus status, String title, String detail, URI type) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(status, detail);
+        problemDetail.setTitle(title);
+        problemDetail.setType(type);
         return problemDetail;
     }
 }
